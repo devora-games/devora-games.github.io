@@ -1,0 +1,15 @@
+Copyright (c) 2026 DevOra Game Studio. All rights reserved.
+
+This repository is public only so that the website can be hosted. It is not open source.
+
+The artwork, characters, logo, texts, 3D scene and code in this repository belong to
+DevOra Game Studio. Without written permission from the studio you may not copy, modify,
+publish, sell or redistribute them, use them in games, videos, products or other websites,
+or use them to train or fine-tune machine learning models.
+
+You may visit the website, link to it, and show screenshots of it with credit to
+DevOra Game Studio.
+
+Third-party components keep their own licenses:
+- three.js (lib/), MIT License, see lib/three.LICENSE.txt
+- Lexend typeface (fonts/), SIL Open Font License 1.1, see fonts/Lexend-LICENSE.txt
