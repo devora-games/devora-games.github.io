@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOra Game Studio</title>
+<link rel="canonical" href="https://devora-games.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DevOra Game Studio"><meta property="og:title" content="DevOra Game Studio">
+<meta property="og:description" content="Four games by three people from Azerbaijan."><meta property="og:url" content="https://devora-games.github.io/">
+<meta property="og:image" content="https://devora-games.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The DevOra cat behind its ring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="DevOra Game Studio"><meta name="robots" content="noai, noimageai">
+<meta name="description" content="DevOra Game Studio: four games by three people from Azerbaijan.">
+<style>
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+100-130,U+132-2BA,U+1E00-1EFF}
+:root{--ink:#170b26;--cream:#fff3df;--lilac:#cfb2fb;--violet:#7a26cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--lilac)}
+body{margin:0;color:var(--ink);font:18px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h2{margin:0;font-weight:800;font-size:clamp(40px,5.2vw,84px);line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}a{color:inherit}::selection{background:var(--ink);color:var(--lilac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:99px;background:var(--fg);color:var(--bg);font:600 17px/1.2 Lexend,sans-serif;text-decoration:none;cursor:pointer}
+.btn{transition:scale .18s ease-out}.btn:hover{scale:1.04}.btn:active{scale:.97}
+.line{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}.btn:focus-visible{outline-color:var(--fg);border-radius:99px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>img,canvas,.world{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}</style>
+</head>
+<body>
+
+<style>
+#scene{position:fixed;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .6s}
+.deep #scene{display:block}.deep.ready #scene{opacity:1}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:4px 8px;padding:16px clamp(18px,4vw,64px);font-weight:600;font-size:16px;pointer-events:none}
+.deep header{position:fixed;transition:translate .3s ease-out,color .2s}.deep header.away{translate:0 -100%}header{color:var(--hf,var(--ink))}
+header>*{pointer-events:auto}
+.tag{position:fixed;z-index:2;left:0;top:0;padding:7px 14px 8px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}.tag.on{opacity:1}
+header nav{display:flex;gap:8px;margin-inline-end:auto}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+header nav a:first-child{margin-inline-start:-12px}
+header a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+header button[aria-pressed=true]{background:var(--hf,var(--ink));color:var(--hb,var(--lilac))}
+#mode{display:none;margin-inline-end:10px;box-shadow:inset 0 0 0 2px var(--hf,var(--ink))}.can #mode{display:inline-flex}
+main{position:relative;z-index:1}
+section{--bg:var(--lilac);--fg:var(--ink);color:var(--fg);position:relative}
+.deep main,.deep section{pointer-events:none}.deep section :is(a,button){pointer-events:auto}
+.txt{display:grid;gap:22px;justify-items:start}
+h1{margin:0;width:100%}h1 svg{display:block;width:100%;height:auto;fill:var(--ink);overflow:visible}
+.hero .btns{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+/* 3D version: text on one side, the canvas shows through on the other */
+.deep section{min-height:100svh;padding:90px clamp(18px,5vw,88px);display:flex;align-items:center;margin-top:62svh}
+.deep .hero{margin-top:0}.deep .txt{width:min(34vw,500px)}.deep .hero .txt{width:min(37vw,600px)}
+.deep .flip{justify-content:flex-end}.deep .shot{display:none}
+@media(max-width:819px){.deep section,.deep .flip{align-items:flex-end;justify-content:flex-start;padding-bottom:36px}.deep .txt,.deep .hero .txt{width:min(100%,560px)}.txt{gap:16px}body{font-size:17px}}
+/* light version: ready-made pictures, no 3D engine */
+.lite section{background:var(--bg);display:grid;gap:12px;padding:0 20px 56px;overflow:clip}
+.lite .hero{padding-top:76px}
+.shot{position:relative;width:min(100%,560px);margin-inline:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lite .txt{width:min(100%,560px);margin-inline:auto}
+@media(min-width:820px){
+  .lite section{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:40px;padding:40px clamp(28px,5vw,88px);min-height:min(100svh,820px)}
+  .lite .shot{order:2;width:100%}.lite .flip .shot{order:0}.lite .hero{padding-top:90px}
+}
+@media(min-width:820px) and (orientation:portrait){.lite section{min-height:560px}}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <nav><a href="#games" data-t="nGames">Games</a><a href="#team" data-t="nTeam">Team</a></nav>
+  <button id="mode" aria-pressed="true">3D</button>
+  <button id="lang-en" aria-pressed="true" lang="en" aria-label="English">EN</button><button id="lang-az" aria-pressed="false" lang="az" aria-label="Azərbaycanca">AZ</button>
+</header>
+<main>
+<section class="hero" data-cam="hero">
+  <div class="shot" data-cat></div>
+  <div class="txt">
+    <h1><svg id="wm" viewBox="6 8 343 66" role="img" aria-label="DevOra Game Studio"></svg></h1>
+    <p data-t="hero">We are three people from Azerbaijan who make games together. There are four so far, and three of them were made at game jams.</p>
+    <div class="btns"><a class="btn" href="#games" data-t="see">See the games</a><a class="line" href="https://okaniyev.itch.io/" target="_blank" rel="noopener">itch.io</a></div>
+  </div>
+</section>
+
+<style>
+.place{font-weight:600}
+.hint{font-size:15px;font-weight:500}
+[data-cam=soccer]{--bg:#f6c945}
+[data-cam=pm]{--bg:#2f2e60;--fg:var(--cream)}
+[data-cam=gamble]{--bg:#c42525;--fg:var(--cream)}
+[data-cam=ghost]{--bg:#7fe6cc}
+.turn{aspect-ratio:560/780}.turn>*{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}
+.world{aspect-ratio:1;background:0 0/400% 400% no-repeat}
+.peek,.beam{height:100%;animation:bob 5s ease-in-out infinite alternate}
+.beam{transform-origin:66% 40%;animation:sweep 6s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 1.6%}}@keyframes sweep{from{rotate:13deg}to{rotate:-9deg}}
+.crew{list-style:none;margin:0;padding:0;width:100%}
+.crew li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:12px 0;border-top:3px solid var(--ink)}
+.crew b{font-weight:800;font-size:clamp(28px,2.8vw,42px);line-height:1.1;letter-spacing:-.02em}
+.end{--bg:#120818;--fg:var(--cream)}
+.deep .end{align-items:flex-end;justify-content:center;padding-bottom:40px}
+.end .txt{justify-items:center;text-align:center}.deep .end .txt{width:min(100%,560px)}
+.end h2{font-size:clamp(34px,3.8vw,56px)}
+.end small{font-size:15px;color:#c3a8e6}
+@media(min-width:820px){.lite .end{grid-template-columns:minmax(0,1fr)}.lite .end .shot{order:0;width:min(100%,520px)}}
+</style>
+<section id="games" data-cam="soccer" data-world>
+  <div class="shot turn" data-turn="soccer"><div class="world"></div></div>
+  <div class="txt"><h2>SOCCER PACKS</h2>
+  <p data-t="soccer">Open football packs, fill the album and turn a messy table into a real club. We are still making it, and there is a demo for Windows.</p>
+  <a class="btn" href="https://okaniyev.itch.io/soccer-packs" target="_blank" rel="noopener" data-t="demo">Get the demo</a>
+  <p class="hint" data-t="hint">You can turn each world by dragging it.</p></div>
+</section>
+<section class="flip" data-cam="pm" data-world>
+  <div class="shot turn" data-turn="pm"><div class="world"></div></div>
+  <div class="txt"><h2>pm</h2>
+  <p data-t="pm">An adventure game set in one house on a rainy night.</p>
+  <p class="place" data-t="pmP">10th place at GamePons Jam</p>
+  <a class="btn" href="https://okaniyev.itch.io/pm" target="_blank" rel="noopener" data-t="get">Download on itch.io</a></div>
+</section>
+<section data-cam="gamble" data-world>
+  <div class="shot turn" data-turn="gamble"><div class="world"></div></div>
+  <div class="txt"><h2>GambleOrDie</h2>
+  <p data-t="gamble">A strategy card game. Two players sit at one table and choose when to attack and when to defend.</p>
+  <p class="place" data-t="gambleP">6th place at Game Jam Plus</p>
+  <a class="btn" href="https://okaniyev.itch.io/gambleordie" target="_blank" rel="noopener" data-t="get">Download on itch.io</a></div>
+</section>
+<section class="flip" data-cam="ghost" data-world>
+  <div class="shot turn" data-turn="ghost"><div class="world"></div></div>
+  <div class="txt"><h2>Ghost Mirror</h2>
+  <p data-t="ghost">You are locked in a dark castle full of traps. As a ghost you can walk through walls, but only for a moment.</p>
+  <p class="place" data-t="ghostP">5th place at OU Game Jam 2026</p>
+  <a class="btn" href="https://okaniyev.itch.io/ghost-mirror" target="_blank" rel="noopener" data-t="get">Download on itch.io</a></div>
+</section>
+<section id="team" data-cam="team">
+  <div class="shot" data-cat></div>
+  <div class="txt"><h2 data-t="teamH">Three people, one cat</h2>
+  <ul class="crew">
+    <li><b>Amin</b><span data-t="amin">Art director</span></li>
+    <li><b>Tahir</b><span data-t="tahir">Game designer</span></li>
+    <li><b>Okan</b><span data-t="okan">Programmer</span></li>
+  </ul></div>
+</section>
+<section class="end" data-cam="end">
+  <div class="shot"><img id="night" alt="" width="900" height="860" loading="lazy" style="display:block;width:100%;height:auto"></div>
+  <div class="txt"><h2 data-t="endH">Play what we have made</h2>
+  <a class="btn" href="https://okaniyev.itch.io/" target="_blank" rel="noopener" data-t="open">Open our itch.io page</a>
+  <small data-t="rights">© 2026 DevOra Game Studio. All rights reserved.</small></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
