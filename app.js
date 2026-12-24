@@ -8,9 +8,9 @@ $('wm').innerHTML = `<path fill-rule="evenodd" d="${WORDMARK}"/>`;
 
 /* ---------- languages: English is in index.html ---------- */
 const AZ = {
-  nGames: 'Oyunlar', nTeam: 'Komanda', see: 'Oyunlara bax', demo: 'Demonu yüklə', get: 'itch.io-dan yüklə', hint: 'Hər dünyanı tutub fırlada bilərsən.', open: 'itch.io səhifəmizi aç',
+  nGames: 'Oyunlar', nTeam: 'Komanda', see: 'Oyunlara bax', get: 'itch.io-dan yüklə', hint: 'Hər dünyanı tutub fırlada bilərsən.', open: 'itch.io səhifəmizi aç',
   hero: 'Biz Azərbaycandan üç nəfərik və birlikdə oyun hazırlayırıq. Hələlik dörd oyunumuz var, onlardan üçü game jam üçün yaradılıb.',
-  soccer: 'Futbol paketlərini aç, albomu doldur, dağınıq masanı əsl kluba çevir. Oyun hələ hazırlanır, Windows üçün demosu var.',
+  soccer: 'Futbol paketlərini aç, albomu doldur, dağınıq masanı əsl kluba çevir. Oyun hələ hazırlanır.',
   pm: 'Yağışlı gecədə bir evin içində keçən macəra oyunu.', pmP: 'GamePons Jam-də 10-cu yer',
   gamble: 'Strateji kart oyunu. İki oyunçu bir masaya oturur və nə vaxt hücum, nə vaxt müdafiə edəcəyini seçir.', gambleP: 'Game Jam Plus-da 6-cı yer',
   ghost: 'Tələlərlə dolu qaranlıq qalada qalmısan. Ruha çevrilib divarlardan keçə bilərsən, amma cəmi bir anlığa.', ghostP: 'OU Game Jam 2026-da 5-ci yer',
